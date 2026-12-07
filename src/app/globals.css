@@ -1,5 +1,76 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-serif-ko: var(--font-gowun), "AppleMyungjo", serif;
+  --color-sea-900: #0b2c63;
+  --color-sea-700: #0f3a80;
+  --color-sea-500: #3b6bbf;
+  --color-sea-200: #c9d9f2;
+  --color-sea-50: #f4f8fd;
+}
+
 body {
   font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  color: var(--color-sea-900);
+  /* 은은한 바다빛 그라데이션 배경 */
+  background:
+    radial-gradient(120% 60% at 50% 0%, #ffffff 0%, transparent 60%),
+    linear-gradient(180deg, #f7faff 0%, #e8f0fb 55%, #d9e6f7 100%);
+  background-attachment: fixed;
+}
+
+/* 화면 아래쪽에 흐르는 물결 */
+.sea-wave {
+  animation: wave-drift 18s linear infinite;
+}
+.sea-wave-slow {
+  animation: wave-drift 28s linear infinite reverse;
+}
+@keyframes wave-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* 프로필 사진이 물 위에 떠 있는 듯한 효과 */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* 진입 시 순차적으로 떠오르는 효과 */
+.rise {
+  opacity: 0;
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 링크 카드 위로 빛이 지나가는 효과 */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+.shine:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sea-wave, .sea-wave-slow, .float { animation: none; }
+  .rise { animation: none; opacity: 1; }
+  .shine::after { display: none; }
 }
